@@ -1,0 +1,7 @@
+[server]
+address = "localhost"
+maxUploadSize = 50
+fileWatcherType = "none"      # avoids noisy PyTorch watcher errors; restart the app after code changes
+
+[browser]
+gatherUsageStats = false      # privacy: send nothing to Streamlit

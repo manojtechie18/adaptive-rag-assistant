@@ -1,0 +1,15 @@
+python-dotenv
+psutil
+ollama
+httpx
+sentence-transformers
+bcrypt
+pymupdf
+python-docx
+pandas
+openpyxl
+pytesseract
+pillow
+langdetect
+chromadb
+streamlit
