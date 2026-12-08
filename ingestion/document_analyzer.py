@@ -16,7 +16,7 @@ import pymupdf
 from docx import Document as DocxDocument
 from langdetect import DetectorFactory, detect
 from PIL import Image
-
+from core.exceptions import ExtractionError
 from core.logging_setup import get_logger
 from core.models import DocumentProfile, FileType, PageProfile
 from ingestion.document_detector import verify_file
@@ -84,8 +84,15 @@ def _has_headings(doc: pymupdf.Document) -> bool:
 
 
 def _analyze_pdf(path: Path, profile: DocumentProfile) -> None:
-    with pymupdf.open(path) as doc:
+    try:
+        data = path.read_bytes()              # no file handle stays open on Windows
+        doc_handle = pymupdf.open(stream=data, filetype="pdf")
+    except Exception as exc:
+        raise ExtractionError("This PDF is damaged or could not be read.",
+                              details=f"{type(exc).__name__}: {exc}") from exc
+    with doc_handle as doc:
         profile.page_count = len(doc)
+
         language_text: List[str] = []
         for index, page in enumerate(doc, start=1):
             text = page.get_text().strip()

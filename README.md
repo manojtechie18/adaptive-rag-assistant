@@ -91,7 +91,7 @@ Settings live in `config.py` and can be overridden through a `.env` file (see `.
 | Measure | Result |
 |---|---|
 | Query router accuracy | 29/29 (in-sample: the rules were written with these questions) |
-| Retrieval Hit@3 / MRR | semantic 85.7% / 0.84, keyword 92.9% / 0.95, **hybrid 100% / 0.93** |
+| Retrieval Hit@3 / MRR | semantic 85.7% / 0.84, keyword 92.9% / 0.95, hybrid 100% / 0.93, **full router 100% / 0.96** |
 | End-to-end answers | 11/11 correct, including 2 out-of-scope questions refused |
 | Prompt-injection test | Hidden instruction not followed after sanitising (it was followed before) |
 | Numeric answers | 8/8 match independent pandas |

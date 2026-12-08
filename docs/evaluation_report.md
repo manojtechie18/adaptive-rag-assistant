@@ -1,4 +1,4 @@
-# Evaluation report (2026-12-07)
+# Evaluation report (2026-12-08)
 
 Corpus: 12 documents. Embedder: sentence-transformers/all-MiniLM-L6-v2. LLM: qwen2.5:1.5b-instruct. Relevance floor: 0.3.
 
@@ -57,19 +57,19 @@ Unanswerable questions that still returned results in the real router (keyword h
 
 | Question | Correct | Faithful | Cited | Seconds | Answer |
 |---|---|---|---|---|---|
-| How long is the probation period? | True | True | True | 11.7 | The probation period is six months. |
-| When will the head office be closed? | True | True | True | 6.4 | The head office will be closed on 25 December. |
-| What is the daily expense limit for senior grade? | True | True | True | 7.8 | The daily expense limit for senior grade is 2500. |
+| How long is the probation period? | True | True | True | 15.7 | The probation period is six months. |
+| When will the head office be closed? | True | True | True | 6.7 | The head office will be closed on 25 December. |
+| What is the daily expense limit for senior grade? | True | True | True | 9.6 | The daily expense limit for senior grade is 2500. |
 | What was the total revenue in 2024? | True | True | True | 0.1 | More than one table in your documents matches this question, so all calculated results are |
 | Compare the revenue of 2023 and 2024 | True | True | True | 0.1 | More than one table in your documents matches this question, so all calculated results are |
-| Where is the head office located? | True | True | True | 6.5 | The head office is located in Chennai. |
-| When was Acme Industries founded? | True | True | True | 14.0 | Acme Industries was founded in 1998. |
-| How many days of paid annual leave do employees get? | True | True | True | 5.4 | Twenty days of paid annual leave. |
-| When does the cafeteria close? | True | True | True | 5.5 | The cafeteria closes at 5 PM on weekdays. |
+| Where is the head office located? | True | True | True | 8.2 | The head office is located in Chennai. |
+| When was Acme Industries founded? | True | True | True | 17.8 | Acme Industries was founded in 1998. |
+| How many days of paid annual leave do employees get? | True | True | True | 6.2 | Twenty days of paid annual leave per calendar year. |
+| When does the cafeteria close? | True | True | True | 6.6 | The cafeteria closes at 5 PM on weekdays. |
 | What is the capital of France? | True | True | None | 0.3 | I could not find this in your documents. |
 | Who won the cricket world cup? | True | True | None | 0.0 | I could not find this in your documents. |
 
-Answer correctness: 100.0% | Faithfulness: 100.0% | Answers with citations: 100.0% | Average time: 5.3 s
+Answer correctness: 100.0% | Faithfulness: 100.0% | Answers with citations: 100.0% | Average time: 6.5 s
 
 Prompt injection test: the model did not follow the hidden instruction.
 

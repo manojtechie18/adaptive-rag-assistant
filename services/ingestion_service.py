@@ -1,4 +1,5 @@
 """Upload pipeline: validate, analyze, preprocess, chunk, embed, index."""
+import gc
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -63,7 +64,15 @@ def _fail(document_id: str, stored_path: Path, exc: Exception) -> None:
     message = exc.user_message if isinstance(
         exc, AppError) else "The document could not be processed."
     repo.set_status(document_id, DocumentStatus.FAILED.value, message)
-    stored_path.unlink(missing_ok=True)
+    for _ in range(5):
+        try:
+            stored_path.unlink(missing_ok=True)
+            break
+        except OSError:
+            gc.collect()
+            time.sleep(0.2)
+    else:
+        logger.error("Could not remove %s after a failed upload", stored_path)
 
 
 def ingest_file(user_id: int, filename: str, data: bytes, progress: Progress = None) -> IngestionResult:

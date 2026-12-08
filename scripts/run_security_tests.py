@@ -41,7 +41,8 @@ def raises(exc_type, fn):
         fn()
     except exc_type as err:
         return err
-    except Exception:
+    except Exception as other:
+        print(f"      (unexpected {type(other).__name__}: {other})")
         return None
     return None
 
